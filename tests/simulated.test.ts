@@ -26,6 +26,9 @@ test.each([
   ['Llamar el 5/1', '2027-01-05'],
   ['Llamar el 31/2', '2026-03-13'],
   ['Llamar al proveedor', '2026-03-13'],
+  ['Llamar el 15 de abril', '2026-04-15'],
+  ['Llamar en dos semanas', '2026-03-24'],
+  ['Llamar en 5 días', '2026-03-15'],
 ])('%s -> %s', async (notes, deadline) => {
   expect((await suggest(notes))[0].deadline).toBe(deadline);
 });
@@ -33,4 +36,10 @@ test.each([
 test('returns nothing when there are no tasks, and never more than ten', async () => {
   expect(await suggest('Fue una reunión corta y tranquila.')).toEqual([]);
   expect(await suggest('- Llamar\n'.repeat(30))).toHaveLength(10);
+});
+
+test('understands orders, but not decisions against doing something', async () => {
+  expect(await suggest('Ana, mandá el informe. No hay que imprimir nada. Ana, quizás otro día.')).toMatchObject([
+    { assignedTo: 'Ana García', description: 'Ana, mandá el informe.' },
+  ]);
 });

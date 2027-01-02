@@ -6,7 +6,7 @@ A small task board and agenda for a team, with one extra: paste your meeting not
 
 ## What works
 
-- **Notes to tasks:** finds the task, the person, the due date, the priority and the category.
+- **Notes to tasks, with a person in charge:** nothing reaches the board until someone accepts it. It finds the task, the person, the due date, the priority and the category.
 - **Task board** with three columns: create, move and delete tasks.
 - **Agenda:** create and confirm meetings.
 - **Summary and report** for each person.
@@ -18,6 +18,28 @@ A small task board and agenda for a team, with one extra: paste your meeting not
 By default **there is no AI model**: the suggestions come from simple text rules in [`simulated.ts`](src/lib/ai/simulated.ts), and the screen says so. This way the project runs with no keys and no cost.
 
 There is also a provider for a real model, for any server with a `/chat/completions` endpoint. It is tested against a fake local server, not against a real model. To try it, copy `.env.example` to `.env.local` and set `AI_PROVIDER=http`.
+
+## How good is it?
+
+`npm run eval` scores the suggestions against notes labeled by hand: real tasks, things already done, decisions *not* to do something, and an instruction hidden in the text.
+
+| Text rules | Precision | Recall | Right deadline |
+|---|---|---|---|
+| 24 notes, first version | 83% | 76% | 83% |
+| 24 notes, now | 93% | 85% | 100% |
+| 12 held-out notes, first version | 67% | 62% | 67% |
+| 12 held-out notes, now | 91% | 77% | 83% |
+
+Precision is how many suggestions were real tasks. Recall is how many real tasks it found. The held-out notes were not used to adjust the rules. Deadlines only count when the notes give one.
+
+The first run showed what to fix: "no hay que" (we don't need to) became a task, and "15 de abril" was ignored. What is left needs context, such as "yo me encargo" (I'll do it) or a plan that changes in the next sentence. That is where a model should help, and the same command measures it:
+
+```bash
+AI_PROVIDER=http AI_BASE_URL=http://localhost:11434/v1 AI_MODEL=your-model npm run eval
+npm run eval -- held-out
+```
+
+The tests fail if a change lowers the score of the rules. The set is small and was written for this project, so use it to compare versions, not to predict results with real meetings. No real model has been scored yet.
 
 ## Run it
 
@@ -46,6 +68,7 @@ Notes -> POST /api/suggest -> provider -> checked tasks -> you confirm -> board 
 | `src/app/api/suggest/route.ts` | The API: limits, validation and errors |
 | `src/lib/ai/` | The two providers, behind the same interface |
 | `src/lib/schemas.ts` | The rules (Zod) shared by the forms, the API and the saved data |
+| `evals/` | Labeled notes and the scoring |
 | `src/lib/board.ts` | Board operations, as plain functions |
 | `src/components/` | One component per section |
 

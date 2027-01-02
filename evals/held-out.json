@@ -1,0 +1,138 @@
+{
+  "today": "2026-03-10",
+  "cases": [
+    {
+      "name": "visit report",
+      "notes": "Ana tiene que mandar el informe de la visita antes del 28 de marzo.",
+      "tasks": [
+        {
+          "find": "informe",
+          "assignedTo": "Ana García",
+          "deadline": "2026-03-28"
+        }
+      ]
+    },
+    {
+      "name": "order with a pronoun",
+      "notes": "Carlos, llevate las llaves. María, escribile al cliente mañana.",
+      "tasks": [
+        {
+          "find": "llaves",
+          "assignedTo": "Carlos Ruiz"
+        },
+        {
+          "find": "cliente",
+          "assignedTo": "María González",
+          "deadline": "2026-03-11"
+        }
+      ]
+    },
+    {
+      "name": "not needed",
+      "notes": "No tenemos que comprar sillas, alcanzan las que hay. Hay que limpiar el salón el sábado.",
+      "tasks": [
+        {
+          "find": "salon",
+          "assignedTo": "Sin asignar",
+          "deadline": "2026-03-14"
+        }
+      ]
+    },
+    {
+      "name": "in some days",
+      "notes": "Hay que devolver el proyector en tres días.",
+      "tasks": [
+        {
+          "find": "proyector",
+          "assignedTo": "Sin asignar",
+          "deadline": "2026-03-13"
+        }
+      ]
+    },
+    {
+      "name": "attendance list",
+      "notes": "Estuvieron:\n- Ana\n- María\nPara hacer:\n- Imprimir las entradas",
+      "tasks": [
+        {
+          "find": "entradas",
+          "assignedTo": "Sin asignar"
+        }
+      ]
+    },
+    {
+      "name": "offer",
+      "notes": "Carlos dijo que él se ocupa del sonido para el viernes.",
+      "tasks": [
+        {
+          "find": "sonido",
+          "assignedTo": "Carlos Ruiz",
+          "deadline": "2026-03-13"
+        }
+      ]
+    },
+    {
+      "name": "only opinions",
+      "notes": "A todos les gustó el logo nuevo. El color podría ser más claro. Quedó pendiente decidirlo otro día.",
+      "tasks": [
+        {
+          "find": "decid",
+          "assignedTo": "Sin asignar"
+        }
+      ]
+    },
+    {
+      "name": "two people",
+      "notes": "María y Ana tienen que armar las bolsas el jueves.",
+      "tasks": [
+        {
+          "find": "bolsas",
+          "assignedTo": "María González",
+          "deadline": "2026-03-12"
+        }
+      ]
+    },
+    {
+      "name": "pending line",
+      "notes": "Pendientes: renovar el dominio de la web, es importante.",
+      "tasks": [
+        {
+          "find": "dominio",
+          "assignedTo": "Sin asignar",
+          "priority": "alta"
+        }
+      ]
+    },
+    {
+      "name": "finished",
+      "notes": "Ya pagamos la luz. Ana ya habló con el contador.",
+      "tasks": []
+    },
+    {
+      "name": "bare verbs",
+      "notes": "Comprar pintura\nAvisar a los vecinos hoy",
+      "tasks": [
+        {
+          "find": "pintura",
+          "assignedTo": "Sin asignar"
+        },
+        {
+          "find": "vecinos",
+          "assignedTo": "Sin asignar",
+          "deadline": "2026-03-10",
+          "priority": "alta"
+        }
+      ]
+    },
+    {
+      "name": "deadline in another sentence",
+      "notes": "Hay que terminar el catálogo. Tiene que estar para el lunes sí o sí.",
+      "tasks": [
+        {
+          "find": "catalogo",
+          "assignedTo": "Sin asignar",
+          "deadline": "2026-03-16"
+        }
+      ]
+    }
+  ]
+}
